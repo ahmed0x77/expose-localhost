@@ -1,6 +1,6 @@
 # Expose Localhost Scripts
 
-A collection of "Smart Scripts" to expose your localhost (Flask, Node, NextJS, etc.) to the internet safely using Cloudflare Tunnels.
+A collection of "Smart Scripts" to expose your localhost (Flask, Node, NextJS, etc.) to the internet safely using Cloudflare.
 
 ## Requirements
 
@@ -15,7 +15,7 @@ A collection of "Smart Scripts" to expose your localhost (Flask, Node, NextJS, e
 Use this for **temporary testing**. No account or domain is needed.
 
 **Setup:**
-1. Open `quick_tunnel.py` in a text editor.
+1. Open `quick_tunnel.py`.
 2. Change `LOCAL_PORT` to match your app (e.g., `5000`).
 
 **Usage:**
@@ -27,13 +27,12 @@ python quick_tunnel.py
 ---
 
 ## 2. Custom Domain Tunnel (`custom_domain.py`)
-Use this for a **permanent** link using your own domain (e.g., `app.yourdomain.com`).
+Use this for a **permanent** link using your own domain.
 
 **Setup:**
-1. Open `custom_domain.py` in a text editor.
+1. Open `custom_domain.py`.
 2. Edit the **USER CONFIGURATION** section:
    ```python
-   TUNNEL_NAME = "my-app-tunnel"        # Any name you want
    PUBLIC_HOSTNAME = "app.mysite.com"   # Your domain or subdomain
    LOCAL_PORT = 5000                    # Your local app port
    ```
@@ -41,14 +40,7 @@ Use this for a **permanent** link using your own domain (e.g., `app.yourdomain.c
 **Usage:**
 ```bash
 python custom_domain.py
+
+**How it works:**
+The script automatically names the tunnel based on your domain (e.g., `app.mysite.com` -> `app-mysite-com`), logs you in if needed, handles DNS routing, and starts the secure connection.
 ```
-
-**What it does automatically:**
-1. Checks if you are logged in to Cloudflare (prompts login if not).
-2. Cleans up any broken tunnels with the same name.
-3. Creates a new tunnel and authenticates it.
-4. Routes your domain DNS to this tunnel automatically.
-5. Generates the necessary config files.
-6. Starts the tunnel.
-
-**Note:** The domain must already be active in your Cloudflare account.
