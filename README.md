@@ -40,7 +40,8 @@ Use this for a **permanent** link using your own domain.
 **Usage:**
 ```bash
 python custom_domain.py
+```
 
 **How it works:**
 The script automatically names the tunnel based on your domain (e.g., `app.mysite.com` -> `app-mysite-com`), logs you in if needed, handles DNS routing, and starts the secure connection.
-```
+
